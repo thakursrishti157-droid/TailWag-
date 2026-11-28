@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Favorites</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body onpageshow="renderFavorites()">
+
+    <h1>My Favorite Pets ❤️</h1>
+
+    <div id="favoriteContainer"></div>
+
+    <p id="emptyMessage">
+        No favorite pets yet.
+    </p>
+
+
+    <script>
+
+        function renderFavorites() {
+
+            let favoriteContainer =
+                document.getElementById("favoriteContainer");
+
+            let emptyMessage =
+                document.getElementById("emptyMessage");
+
+
+            let savedFavorites =
+                JSON.parse(localStorage.getItem("favorites")) || [];
+
+
+            favoriteContainer.innerHTML = "";
+
+
+            for (let i = 0; i < savedFavorites.length; i++) {
+
+                favoriteContainer.innerHTML +=
+
+                    "<div class='favorite-card'>" +
+
+                    "<img src='" +
+                    savedFavorites[i].image +
+                    "'>" +
+
+                    "<h3>" +
+                    savedFavorites[i].name +
+                    "</h3>" +
+
+                    "<p>" +
+                    savedFavorites[i].breed +
+                    "</p>" +
+
+                    "<button class='favorite-heart' data-index='" +
+                    i +
+                    "'>" +
+
+                    "<i class='fa-solid fa-heart'></i>" +
+
+                    "</button>" +
+
+                    "</div>";
+            }
+
+
+            if (savedFavorites.length === 0) {
+
+                emptyMessage.style.display = "block";
+
+            } else {
+
+                emptyMessage.style.display = "none";
+            }
+
+
+            let favoriteHearts =
+                document.querySelectorAll(".favorite-heart");
+
+
+            for (let i = 0; i < favoriteHearts.length; i++) {
+
+                favoriteHearts[i].addEventListener("click", function () {
+
+                    let index =
+                        this.getAttribute("data-index");
+
+
+                    savedFavorites.splice(index, 1);
+
+
+                    localStorage.setItem(
+                        "favorites",
+                        JSON.stringify(savedFavorites)
+                    );
+
+
+                    renderFavorites();
+
+                });
+            }
+        }
+
+
+        
+    window.onload = function () {
+        renderFavorites();
+    };
+
+
+    </script>
+
+</body>
+
+</html>

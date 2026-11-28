@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwag</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <script src="app.js"></script>
+  <header>
+    <nav class="navbar">
+
+      <div class="logo">
+        <i class="fa-solid fa-paw"></i>
+        <a href="#" class="logo">TailWag</a>
+      </div>
+
+      <button id="menuBtn" class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+
+
+      <ul class="nav-links">
+
+        <button id="closeBtn" class="close-btn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Find a Pet</a></li>
+        <li><a href="#">How it Works</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li>
+          <a href="favorites.html" >Favorites</a>
+        </li>
+        
+        
+      </ul>
+
+      <button class="login-btn">Login</button>
+      <i class="fa-regular fa-bell "></i>
+
+    </nav>
+  </header>
+
+  <!-- hero section -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Give a Pet a Loving Home <i class="fa-solid fa-heart"></i></h2><br>
+
+      <p>Find your perfect companion and give them a forever home.</p><br>
+      <button class="btn1">Find a Pet</button>
+      <button class="btn2">How it Works</button>
+    </div>
+
+    <div class="hero-image">
+      <img src="./assets/hero_img1.jpg">
+    </div>
+  </section>
+
+  <div class="pet-featured">
+    <h2>Find Your New Best Friend</h2><br>
+    <desc>
+      Meet some lovely pets who are waiting for a loving forever home.
+    </desc><br>
+    <div class="pet-search">
+      <input type="text" id="petSearch" placeholder="Search pet by name..">
+    </div>
+
+    <!-- location -->
+    <select id="locationFilter">
+      <option value="all">All Location</option>
+      <option value="Lucknow">Lucknow</option>
+      <option value="Kanpur">Kanpur</option>
+      <option value="Sultanpur">Sultanpur</option>
+      <option value="Unnav">Unnav</option>
+      <option value="Banaras">Banaras</option>
+    </select>
+
+    <!-- age  -->
+    <select id="ageFilter">
+    <option value="all">All Ages</option>
+    <option value="1">1 Year</option>
+    <option value="2">2 Years</option>
+    <option value="3">3 Years</option>
+    <option value="4">4+ Years</option>
+</select>
+
+    <div class="categories">
+      <button data-category="All">All</button>
+      <button data-category="Dogs">Dogs</button>
+      <button data-category="Cats">Cats</button>
+      <button data-category="Others">Others</button>
+    </div>
+  </div><br>
+
+  <!-- <div class="pets-container">
+
+    <div class="pet-card" data-category="Dogs" data-vaccination="Not Vaccinated">
+      <img src="./assets/petCard1.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">bruno</h3>
+        <p class="pet-breed">Labradog</p>
+        <p class="pet-details">2 years, Male</p>
+        <p class="pet-location">Lucknow</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Others" data-vaccination="Vaccinated">
+      <img src="./assets/parrot4.jpg" alt="Green parrot">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Rio</h3>
+        <p class="pet-breed">Green Parrot</p>
+        <p class="pet-details">1 year old, Female</p>
+        <p class="pet-location">Kanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+    <div class="pet-card" data-category="Cats" data-vaccination="Not Vaccinated">
+      <img src="./assets/cat1_img.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">Luna</h3>
+        <p class="pet-breed">persian cat</p>
+        <p class="pet-details">1 years, Male</p>
+        <p class="pet-location"> Kanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div> -->
+
+    <!-- <div class="pet-card" data-category="Dogs" data-vaccination="Vaccinated">
+      <img src="./assets/petCard8_img.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Simba</h3>
+        <p class="pet-breed">Beagal dog</p>
+        <p class="pet-details">1 Years, Male</p>
+        <p class="pet-location">Sultanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Cats" data-vaccination="Not Vaccinated">
+      <img src="./assets/cat2_img.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">Bella</h3>
+        <p class="pet-breed">persian cat</p>
+        <p class="pet-details">3 years, Male</p>
+        <p class="pet-location"> Unnav</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+
+    <div class="pet-card" data-category="Cats" data-vaccination="Vaccinated">
+      <img src="./assets/cat_img3.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">Oreo</h3>
+        <p class="pet-breed">Orange tabby cat</p>
+        <p class="pet-details">1 years, female</p>
+        <p class="pet-location"> Kanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Dogs" data-vaccination="Not Vaccinated">
+      <img src="./assets/petCard2.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Maggie</h3>
+        <p class="pet-breed">Golden Retriever</p>
+        <p class="pet-details">3 Years, Female</p>
+        <p class="pet-location"> Kanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+
+
+    <div class="pet-card" data-category="Dogs" data-vaccination="Vaccinated">
+      <img src="./assets/petCard6.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Rocky</h3>
+        <p class="pet-breed">Labrador mix</p>
+        <p class="pet-details">2 years, Male</p>
+        <p class="pet-location">Banaras</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Dogs" data-vaccination="Not Vaccinated">
+      <img src="./assets/petCard3.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Coco</h3>
+        <p class="pet-breed">Golden Retriever</p>
+        <p class="pet-details">2 Years, Male</p>
+        <p class="pet-location">Banaras</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div> -->
+
+<!-- 
+    <div class="pet-card" data-category="Others" data-vaccination="Vaccinated">
+      <img src="./assets/rabbit2.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Bunty</h3>
+        <p class="pet-breed">Dutch Rabbit</p>
+        <p class="pet-details">1.5 year old, Male</p>
+        <p class="pet-location">Banaras</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Cats" data-vaccination="Not Vaccinated">
+      <img src="./assets/cat_img4.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">Misty</h3>
+        <p class="pet-breed">persian cat</p>
+        <p class="pet-details">1 years, Female</p>
+        <p class="pet-location">Lucknow</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Others" data-vaccination="Vaccinated">
+      <img src="./assets/rabbit1.jpg">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Snowy</h3>
+        <p class="pet-breed">White Rabbit</p>
+        <p class="pet-details">1 years old, Female</p>
+        <p class="pet-location">Banaras</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Cats" data-vaccination="Not Vaccinated">
+      <img src="./assets/cat_img3.jpg">
+
+      <div class="pet-info">
+
+        <h3 class="pet-name">Milo</h3>
+        <p class="pet-breed">persian cat</p>
+        <p class="pet-details">2 years ,Female</p>
+        <p class="pet-location"> Kanpur</p>
+        <button class="view-details">View Details</button>
+        <button class="favourite-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+    </div>
+
+    <div class="pet-card" data-category="Others" data-vaccination="Vaccinated">
+      <img src="./assets/parrot5.jpg" alt="blue parrot">
+
+      <div class="pet-info">
+        <h3 class="pet-name">Mithu</h3>
+        <p class="pet-breed">Blue Parrot</p>
+        <p class="pet-details">2 year old, Male</p>
+        <p class="pet-location">Banaras</p>
+        <button class="view-details">View Details</button>
+        <button type="button" class="favourite-btn">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+    </div>
+
+    <p id="noPetsMessage">
+    No pets found <i class="fa-solid fa-paw"></i>
+</p> -->
+
+<!-- pet container ko mongoDb se data create karne ke liye -->
+ <div class="pets-container">
+
+ </div>
+ <p id="noPetsMessage">
+    No pets found <i class="fa-solid fa-paw"></i>
+</p>
+
+  </div>
+  <div class="view-all">
+    <button id="viewAllBtn">View All Pets</button>
+  </div>
+
+ 
+
+  <!-- how it works -->
+  <section class="how-it-works" id="how-it-works">
+    <h2>How Adoption Works</h2>
+    <p>Adopting a pet is easy and rewarding<i class="fa-solid fa-heart"></i></p>
+
+    <div class="steps">
+      <div class="step-card"  onclick="showStep('find')">
+        <h3><i class="fa-solid fa-magnifying-glass"></i>Find a Pet</h3>
+        <p>Browse and choose your perfect.</p>
+      </div>
+
+      <div class="step-card" onclick="showStep('apply')">
+        <h3><i class="fa-solid fa-pen-to-square"></i>Apply</h3>
+        <p>Fill out a simple adoption application.</p>
+      </div>
+
+      <div class="step-card" onclick="showStep('meet')">
+        <h3><i class="fa-solid fa-paw"></i>Meet</h3>
+        <p>Meet your future bestfriend.</p>
+      </div>
+
+      <div class="step-card" onclick="showStep('adopt')">
+        <h3><i class="fa-solid fa-house"></i>Adopt</h3>
+        <p>Welcome your new companion home.</p>
+      </div>
+
+    </div>
+  </section>
+  <!-- Why adopt from us -->
+
+  <section class="why-adopt">
+    <h2>Why Adopt From Us?</h2>
+    <desc>We make pet adoption simple, safe, and meaningful.</desc>
+
+    <div class="steps">
+      <div class="step-card" onclick="showWhyAdopt('secondChance')">
+        <h3><i class="fa-solid fa-heart heart-icon"></i>Give a Second Chance</h3>
+        <p>Give a loving pet a chance to find a forever home.</p>
+      </div>
+
+      <div class="step-card" onclick="showWhyAdopt('safeTrusted')">
+        <h3><i class="fa-solid fa-shield shield-icon"></i>Safe & Trusted</h3>
+        <p>We help make the adoption process simple and trustworthy.</p>
+      </div>
+      <div class="step-card" onclick="showWhyAdopt('companion')">
+        <h3><i class="fa-solid fa-paw paw-icon"></i>Find Your Companion</h3>
+        <p>Find a loving Companion who is waiting to become part of your family.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- success stories adopted pets -->
+  <section class="success-stories">
+    <h2>Happy Tails, Happy Homes</h2>
+    <p>See how pets found their loving forever homes.</p>
+
+    <div class="steps">
+      <div class="step-card" onclick="showStory('lusi')">
+        <img src="./assets/petCard4.jpg">
+        <span class="adopted-badge">Adopted</span>
+        <div class="pet-info">
+          <h3>Lusi</h3>
+          <p>Lusi was adopted by a loving family and now enjoys his new home.</p>
+        </div>
+      </div>
+      <div class="step-card" onclick="showStory('luna')">
+        <img src="./assets/petCard5.jpg">
+        <span class="adopted-badge">Adopted</span>
+        <div class="pet-info">
+          <h3>Luna</h3>
+          <p>Now enjoying a happy life with her new family.</p>
+        </div>
+      </div>
+      <div class="step-card" onclick="showStory('max')">
+        <img src="./assets/petCard2.jpg">
+        <span class="adopted-badge">Adopted</span>
+        <div class="pet-info">
+          <h3>Max</h3>
+          <p>Found the perfect family to call his own.</p>
+        </div>
+      </div>
+      <div class="step-card" onclick="showStory('mak')">
+        <img src="./assets/petCard7.jpg">
+        <span class="adopted-badge">Adopted</span>
+        <div class="pet-info">
+          <h3>Mak</h3>
+          <p>Mak found a loving family and a forever home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="storyModal" class="step-modal">
+    <div class="step-modal-content">
+        <span id="closeStory">&times;</span>
+
+        <h2 id="storyTitle"></h2>
+        <p id="storyDescription"></p>
+    </div>
+</div>
+  <!-- complete -->
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Find Your New Best Friend?</h2>
+    <p>Give a loving pet a forever home today.</p>
+    <button onclick="document.querySelector('#petSearch').scrollIntoView({ behavior: 'smooth' });">Browse Pets</button>
+
+  </section>
+
+  <div id="petModel" class="pet-model">
+    <div class="pet-model-content">
+      <span id="closeModel">&times;</span>
+      <img id="modelImage" src="" alt="Pet">
+
+      <h2 id="modelName"></h2>
+      <p> <strong>Breed:</strong><span id="modelBreed"></span></p>
+      <p><strong>Age:</strong><span id="modelAge"></span></p>
+      <p><strong>Location:</strong><span id="modelLocation"></span></p>
+      <p><strong>Gender:</strong><span id="modalGender"></span></p>
+      <p><strong>Vaccination:</strong><span id="modalVaccination"></span></p>
+      
+
+      <button id="adoptBtn">Adopt Me</button>
+    </div>
+  </div>
+
+  <!-- Adoption Form -->
+  <div id="adoptionModel" class="pet-model">
+    <div class="pet-model-content">
+      <span id="closeAdoption" style="cursor: pointer;">&times;</span>
+
+      <h2>Adoption Form</h2>
+      <p>Selected Pet:
+        <span id="selectedPetName"></span>
+      </p>
+
+      <input type="text" placeholder="Your Name" id="adopterName" required>
+      <input type="email" id="adopterEmail" placeholder="Your Email" required>
+      <input type="tel" id="adopterPhone" placeholder="Phone Number" required>
+
+      <textarea id="adopterMessage" placeholder="Why do you want to adopt?" required></textarea>
+
+      <button type="submit" id="submitAdoption">Submit</button>
+
+    </div>
+  </div>
+
+
+   <!-- how adoption work model -->
+
+    <div id="stepModal" class="step-modal">
+
+        <div class="step-modal-content">
+            <span id="closeStepModal">&times;</span>
+            <h2 id="stepTitle"></h2>
+            <p id="stepDescription"></p>
+        </div>
+    </div>
+
+    <!-- why adopt -->
+     <div id="whyAdoptModal" class="step-modal">
+    <div class="step-modal-content">
+        <span id="closeWhyAdopt">&times;</span>
+
+        <h2 id="whyAdoptTitle"></h2>
+        <p id="whyAdoptDescription"></p>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+  <!-- footer -->
+
+  <footer class="footer">
+    <div class="footer-content">
+
+      <div class="footer-about">
+        <h2>TailWag</h2>
+        <p>Find a loving home for every pet.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick links</h3>
+        <a href="index.html">Home</a>
+        <a href="#petSearch">Find Pets</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:hello@tailwag.com">hello@tailwag.com</a></p>
+        <p>Phone: <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></p>
+      </div>
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TailWag. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
